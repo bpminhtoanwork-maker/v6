@@ -1,0 +1,225 @@
+/* --- 1. CẤU HÌNH CHUNG & PHÔNG CHỮ --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+:root {
+    --primary: #4338ca;       /* Indigo 700 */
+    --primary-light: #f5f3ff;
+    --success: #10b981;       /* Emerald 500 */
+    --danger: #ef4444;        /* Red 500 */
+    --warning: #f59e0b;       /* Amber 500 */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-800: #1e293b;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: var(--slate-800);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- 2. TABS & NAVIGATION --- */
+nav button {
+    transition: all 0.3s ease;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.tab-active {
+    color: var(--primary) !important;
+    background-color: var(--primary-light);
+    border-bottom: 4px solid var(--primary) !important;
+}
+
+/* --- 3. INPUTS & FORM ELEMENTS --- */
+.input-field {
+    width: 100%;
+    border: 2px solid #f1f5f9;
+    padding: 14px 16px;
+    border-radius: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.1);
+}
+
+.label-title {
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: var(--slate-400);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    margin-left: 4px;
+    display: block;
+    letter-spacing: 0.05em;
+}
+
+/* --- 4. SƠ ĐỒ PHÒNG (ROOM CARDS) --- */
+.room-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 28px;
+    background: white;
+    border: 1px solid #f1f5f9;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    border-top-width: 10px !important; /* Dùng border-top làm chỉ báo trạng thái */
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicator {
+    width: 8px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+/* --- 5. BÁO CÁO & DASHBOARD --- */
+.report-card {
+    background: white;
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+}
+
+.stat-card {
+    background: white;
+    padding: 28px;
+    border-radius: 32px;
+    border-left: 10px solid;
+    box-shadow: var(--shadow);
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--slate-800);
+    letter-spacing: -0.02em;
+}
+
+/* --- 6. BẢNG LỊCH TRÌNH (WEEKLY GRID) --- */
+#table-weekly-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#table-weekly-grid th, 
+#table-weekly-grid td {
+    border: 1px solid #f1f5f9;
+    padding: 10px 8px;
+    text-align: center;
+    height: 55px;
+    vertical-align: middle;
+}
+
+#table-weekly-grid th {
+    background: var(--slate-50);
+    color: var(--slate-400);
+    font-weight: 800;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.cell-booked {
+    background: #eef2ff !important;
+    color: var(--primary);
+    border: 1px solid #c7d2fe !important;
+    border-radius: 12px;
+    line-height: 1.2;
+}
+
+/* --- 7. TOAST & ANCHORS --- */
+#toast-container > div {
+    min-width: 300px;
+    padding: 16px 20px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.nav-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* --- 8. HIỆU ỨNG --- */
+.animate-fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 9. TỐI ƯU DI ĐỘNG --- */
+@media (max-width: 768px) {
+    .stat-value { font-size: 1.5rem; }
+    .room-card { min-height: 110px; padding: 15px !important; }
+    #table-weekly-grid td, #table-weekly-grid th { min-width: 85px; }
+    .report-card { border-radius: 24px; }
+}
